@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calm Mood — Peaceful Player</title>
+    <style>
+         :root {
+            --bg1: #0d1b2a;
+            --bg2: #1a2f4a;
+            --accent1: #4dd0e1;
+            --accent2: #80deea;
+            --soft: rgba(77, 208, 225, 0.06)
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            overflow: hidden
+        }
+        
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            color: #a8d8e8;
+            position: relative
+        }
+        /* floating orbs animation */
+        
+        .orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(77, 208, 225, 0.15), transparent 70%);
+            animation: float-orb 20s ease-in-out infinite
+        }
+        
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            top: -10%;
+            left: -5%;
+            animation: float-orb 25s ease-in-out infinite
+        }
+        
+        .orb2 {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            right: 5%;
+            animation: float-orb 30s ease-in-out infinite reverse
+        }
+        
+        .orb3 {
+            width: 200px;
+            height: 200px;
+            bottom: 10%;
+            left: 20%;
+            animation: float-orb 28s ease-in-out infinite
+        }
+        
+        @keyframes float-orb {
+            0% {
+                transform: translateY(0) translateX(0)
+            }
+            50% {
+                transform: translateY(-40px) translateX(30px)
+            }
+            100% {
+                transform: translateY(0) translateX(0)
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 980px;
+            max-width: 96%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, rgba(13, 27, 42, 0.92), rgba(26, 47, 74, 0.92));
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(77, 208, 225, 0.12)
+        }
+        
+        .left {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(77, 208, 225, 0.06), transparent)
+        }
+        
+        .cover {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid rgba(77, 208, 225, 0.2);
+            box-shadow: 0 20px 60px rgba(77, 208, 225, 0.08), inset 0 -8px 40px rgba(77, 208, 225, 0.04);
+            position: relative;
+            animation: gentle-float .06s ease-in-out;
+            background: linear-gradient(135deg, rgba(77, 208, 225, 0.08), transparent)
+        }
+        
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.95) saturate(0.9)
+        }
+        
+        .cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08), transparent 70%);
+            pointer-events: none
+        }
+        
+        @keyframes gentle-float {
+            0% {
+                transform: translateY(-4px)
+            }
+            50% {
+                transform: translateY(4px)
+            }
+            100% {
+                transform: translateY(-4px)
+            }
+        }
+        
+        .info {
+            text-align: center
+        }
+        
+        .info h1 {
+            margin: 8px 0 0;
+            font-size: 20px;
+            color: #b3e5fc;
+            letter-spacing: .5px
+        }
+        
+        .info p {
+            margin: 6px 0 0;
+            color: rgba(168, 216, 232, 0.8);
+            font-size: 13px;
+            line-height: 1.8
+        }
+        
+        .play-btn {
+            margin-top: 12px;
+            padding: 12px 26px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            color: #051620;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(77, 208, 225, 0.12);
+            transition: all .3s;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            font-size: 13px
+        }
+        
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(77, 208, 225, 0.18)
+        }
+        
+        .right {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(77, 208, 225, 0.02), transparent)
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px
+        }
+        
+        .header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #b3e5fc;
+            font-weight: 800
+        }
+        
+        .header-sub {
+            font-size: 12px;
+            color: rgba(168, 216, 232, 0.7)
+        }
+        
+        .playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: auto;
+            padding-right: 6px;
+            margin-top: 8px
+        }
+        
+        .track {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(77, 208, 225, 0.04), transparent);
+            cursor: pointer;
+            transition: all .2s;
+            border-left: 3px solid transparent
+        }
+        
+        .track:hover {
+            transform: translateX(4px);
+            border-left-color: var(--accent1);
+            background: linear-gradient(90deg, rgba(77, 208, 225, 0.08), transparent)
+        }
+        
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(77, 208, 225, 0.06)
+        }
+        
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.95) saturate(0.9)
+        }
+        
+        .meta {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .meta .t {
+            font-weight: 700;
+            color: #b3e5fc;
+            font-size: 14px
+        }
+        
+        .meta .a {
+            font-size: 12px;
+            color: rgba(168, 216, 232, 0.75);
+            margin-top: 6px
+        }
+        
+        .player-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(77, 208, 225, 0.06), rgba(128, 222, 234, 0.02));
+            border: 1px solid rgba(77, 208, 225, 0.1);
+            margin-top: 10px
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(77, 208, 225, 0.08);
+            color: inherit;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all .2s
+        }
+        
+        .btn:hover {
+            background: rgba(77, 208, 225, 0.14);
+            transform: translateY(-2px)
+        }
+        
+        .btn.play {
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            color: #051620;
+            font-weight: 800
+        }
+        
+        .progress {
+            flex: 1;
+            height: 8px;
+            background: rgba(77, 208, 225, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer
+        }
+        
+        .fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            border-radius: 999px
+        }
+        
+        .time {
+            min-width: 80px;
+            text-align: right;
+            font-size: 12px;
+            color: rgba(168, 216, 232, 0.82)
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            color: rgba(168, 216, 232, 0.82);
+            font-size: 12px
+        }
+        
+        .vol {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+        
+        input[type=range] {
+            width: 140px;
+            -webkit-appearance: none;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            border-radius: 999px
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #b3e5fc;
+            box-shadow: 0 4px 12px rgba(77, 208, 225, 0.2)
+        }
+        
+        .chip {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(77, 208, 225, 0.1);
+            color: rgba(168, 216, 232, 0.9);
+            font-size: 11px;
+            margin-right: 8px;
+            margin-top: 6px
+        }
+        
+        @media(max-width:880px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+            .left {
+                order: 0
+            }
+        }
+        /* smooth scrollbar */
+        
+        .playlist::-webkit-scrollbar {
+            width: 6px
+        }
+        
+        .playlist::-webkit-scrollbar-track {
+            background: transparent
+        }
+        
+        .playlist::-webkit-scrollbar-thumb {
+            background: rgba(77, 208, 225, 0.3);
+            border-radius: 3px
+        }
+        
+        .playlist::-webkit-scrollbar-thumb:hover {
+            background: rgba(77, 208, 225, 0.5)
+        }
+    </style>
+</head>
+
+<body>
+    <!-- floating orbs -->
+    <div class="orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <div class="container" role="application" aria-label="Calm mood music player">
+        <div class="left">
+            <div class="cover"><img id="cover-img" src="https://picsum.photos/seed/calm1/800/800" alt="cover"></div>
+            <div class="info">
+                <h1 id="main-title">Ocean Waves</h1>
+                <p id="main-sub">Serenity Music • Calm<br>Peaceful • Relaxing • Meditative</p>
+                <div style="margin-top:8px">
+                    <span class="chip">Relaxation</span><br>
+                    <span class="chip">Sleep</span>
+                    <span class="chip">Focus</span>
+                </div>
+            </div>
+            <button id="main-play" class="play-btn">Begin Calm Journey</button>
+        </div>
+
+        <div class="right">
+            <div class="header">
+                <div>
+                    <h2>Calm Playlist</h2>
+                    <div class="header-sub">Peaceful • Soothing • Meditative</div>
+                </div>
+            </div>
+
+            <div id="playlist" class="playlist" aria-label="calm playlist"></div>
+
+            <div class="player-bar" role="group" aria-label="player controls">
+                <div class="controls">
+                    <button id="prev" class="btn">⟸</button>
+                    <button id="play" class="btn play">Play</button>
+                    <button id="next" class="btn">⟹</button>
+                </div>
+                <div class="progress" id="progress" title="Seek">
+                    <div class="fill" id="fill"></div>
+                </div>
+                <div class="time" id="time">0:00 / 0:00</div>
+            </div>
+
+            <div class="footer">
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div style="width:48px;height:48px;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(77,208,225,0.1)"><img id="mini" src="https://picsum.photos/seed/calm1/200/200" style="width:100%;height:100%;object-fit:cover;" alt=""></div>
+                    <div>
+                        <div id="mini-title" style="font-weight:700;color:#b3e5fc">Ocean Waves</div>
+                        <div style="font-size:12px;color:rgba(168,216,232,0.75)" id="mini-artist">Serenity Music</div>
+                    </div>
+                </div>
+                <div class="vol">
+                    <label style="font-size:12px;color:rgba(168,216,232,0.82)">Vol</label>
+                    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.85">
+                </div>
+            </div>
+
+            <audio id="player" preload="auto"></audio>
+        </div>
+    </div>
+
+    <script>
+        const tracks = [{
+            title: 'Ocean Waves',
+            artist: 'Serenity Music',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            cover: 'https://picsum.photos/seed/calm1/800/800'
+        }, {
+            title: 'Forest Whispers',
+            artist: 'Nature Sounds',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+            cover: 'https://picsum.photos/seed/calm2/800/800'
+        }, {
+            title: 'Moonlight Dreams',
+            artist: 'Peaceful Mind',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+            cover: 'https://picsum.photos/seed/calm3/800/800'
+        }, {
+            title: 'Gentle Rain',
+            artist: 'Ambient Water',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+            cover: 'https://picsum.photos/seed/calm4/800/800'
+        }];
+
+        const player = document.getElementById('player');
+        const playlistEl = document.getElementById('playlist');
+        const coverImg = document.getElementById('cover-img');
+        const mini = document.getElementById('mini');
+        const mainTitle = document.getElementById('main-title');
+        const mainSub = document.getElementById('main-sub');
+        const miniTitle = document.getElementById('mini-title');
+        const miniArtist = document.getElementById('mini-artist');
+        const playBtn = document.getElementById('play');
+        const mainPlay = document.getElementById('main-play');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const fill = document.getElementById('fill');
+        const progress = document.getElementById('progress');
+        const timeEl = document.getElementById('time');
+        const vol = document.getElementById('vol');
+
+        let idx = 0,
+            playing = false;
+
+        function fmt(s) {
+            if (!s || isNaN(s)) return '0:00';
+            const m = Math.floor(s / 60),
+                sec = Math.floor(s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        }
+
+        function render() {
+            playlistEl.innerHTML = '';
+            tracks.forEach((t, i) => {
+                const el = document.createElement('div');
+                el.className = 'track';
+                el.innerHTML = `<div class="thumb"><img src="${t.cover}" alt=""></div><div class="meta"><div class="t">${t.title}</div><div class="a">${t.artist}</div></div>`;
+                el.addEventListener('click', () => {
+                    load(i);
+                    play();
+                });
+                playlistEl.appendChild(el);
+            });
+        }
+
+        function load(i) {
+            idx = i;
+            const t = tracks[idx];
+            player.src = t.url;
+            coverImg.src = t.cover;
+            mini.src = t.cover;
+            mainTitle.textContent = t.title;
+            mainSub.textContent = t.artist + ' • Calm\nPeaceful • Relaxing • Meditative';
+            miniTitle.textContent = t.title;
+            miniArtist.textContent = t.artist;
+            Array.from(playlistEl.children).forEach((c, ci) => c.classList.toggle('active', ci === idx));
+            player.addEventListener('loadedmetadata', () => {
+                timeEl.textContent = fmt(player.currentTime) + ' / ' + fmt(player.duration);
+            }, {
+                once: true
+            });
+        }
+
+        function play() {
+            player.play().then(() => {
+                playing = true;
+                playBtn.textContent = 'Pause';
+                mainPlay.textContent = 'Pause';
+            }).catch(() => {});
+        }
+
+        function pause() {
+            player.pause();
+            playing = false;
+            playBtn.textContent = 'Play';
+            mainPlay.textContent = 'Begin Calm Journey';
+        }
+
+        playBtn.addEventListener('click', () => playing ? pause() : play());
+        mainPlay.addEventListener('click', () => {
+            load(0);
+            play();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            idx = (idx - 1 + tracks.length) % tracks.length;
+            load(idx);
+            play();
+        });
+        nextBtn.addEventListener('click', () => {
+            idx = (idx + 1) % tracks.length;
+            load(idx);
+            play();
+        });
+
+        player.addEventListener('timeupdate', () => {
+            if (player.duration) fill.style.width = (player.currentTime / player.duration * 100) + '%';
+            timeEl.textContent = fmt(player.currentTime) + ' / ' + (isNaN(player.duration) ? '0:00' : fmt(player.duration));
+        });
+
+        progress.addEventListener('click', (e) => {
+            const rect = progress.getBoundingClientRect();
+            const pct = (e.clientX - rect.left) / rect.width;
+            if (player.duration) player.currentTime = pct * player.duration;
+        });
+
+        vol.addEventListener('input', () => player.volume = vol.value);
+
+        player.addEventListener('ended', () => {
+            idx = (idx + 1) % tracks.length;
+            load(idx);
+            setTimeout(() => play(), 500);
+        });
+
+        // init
+        render();
+        load(0);
+        player.volume = vol.value;
+        player.autoplay = false;
+    </script>
+</body>
+
+</html>

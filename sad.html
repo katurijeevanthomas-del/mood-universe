@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sad Mood — Emotional Player</title>
+    <style>
+         :root {
+            --bg1: #1a1a2e;
+            --bg2: #16213e;
+            --accent1: #6c5ce7;
+            --accent2: #a29bfe;
+            --rain: rgba(108, 92, 231, 0.08)
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            overflow: hidden
+        }
+        
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            color: #b8a6db;
+            position: relative
+        }
+        /* rain animation background */
+        
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1
+        }
+        
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, rgba(178, 166, 219, 0.3));
+            opacity: 0.8;
+            animation: falling linear infinite
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0
+            }
+            10% {
+                opacity: 0.8
+            }
+            90% {
+                opacity: 0.8
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 980px;
+            max-width: 96%;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.95));
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(178, 166, 219, 0.08)
+        }
+        
+        .left {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(108, 92, 231, 0.04), transparent)
+        }
+        
+        .cover {
+            width: 280px;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid rgba(178, 166, 219, 0.15);
+            box-shadow: 0 20px 60px rgba(108, 92, 231, 0.08), inset 0 -8px 40px rgba(0, 0, 0, 0.4);
+            position: relative
+        }
+        
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.2) brightness(0.85)
+        }
+        
+        .cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(108, 92, 231, 0.08), transparent);
+            pointer-events: none
+        }
+        
+        .info {
+            text-align: center
+        }
+        
+        .info h1 {
+            margin: 8px 0 0;
+            font-size: 20px;
+            color: #d4b8ff
+        }
+        
+        .info p {
+            margin: 6px 0 0;
+            color: rgba(178, 166, 219, 0.8);
+            font-size: 14px;
+            line-height: 1.6
+        }
+        
+        .play-btn {
+            margin-top: 12px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            color: #0f0f1e;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(108, 92, 231, 0.15);
+            transition: all .3s
+        }
+        
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(108, 92, 231, 0.2)
+        }
+        
+        .right {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), transparent)
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        
+        .header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #d4b8ff
+        }
+        
+        .header-sub {
+            font-size: 12px;
+            color: rgba(178, 166, 219, 0.7)
+        }
+        
+        .playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: auto;
+            padding-right: 6px;
+            margin-top: 8px
+        }
+        
+        .track {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(108, 92, 231, 0.04), transparent);
+            cursor: pointer;
+            transition: all .2s;
+            border-left: 3px solid transparent
+        }
+        
+        .track:hover {
+            transform: translateX(4px);
+            border-left-color: var(--accent1)
+        }
+        
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            overflow: hidden;
+            filter: grayscale(0.3)
+        }
+        
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+        
+        .meta {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .meta .t {
+            font-weight: 700;
+            color: #d4b8ff
+        }
+        
+        .meta .a {
+            font-size: 12px;
+            color: rgba(178, 166, 219, 0.7);
+            margin-top: 6px
+        }
+        
+        .player-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(108, 92, 231, 0.04), transparent);
+            border: 1px solid rgba(108, 92, 231, 0.08);
+            margin-top: 10px
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(178, 166, 219, 0.08);
+            color: inherit;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all .2s
+        }
+        
+        .btn:hover {
+            background: rgba(178, 166, 219, 0.12)
+        }
+        
+        .btn.play {
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            color: #0f0f1e;
+            font-weight: 800
+        }
+        
+        .progress {
+            flex: 1;
+            height: 8px;
+            background: rgba(178, 166, 219, 0.06);
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer
+        }
+        
+        .fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2))
+        }
+        
+        .time {
+            min-width: 80px;
+            text-align: right;
+            font-size: 12px;
+            color: rgba(178, 166, 219, 0.8)
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            color: rgba(178, 166, 219, 0.8);
+            font-size: 13px
+        }
+        
+        .vol {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+        
+        input[type=range] {
+            width: 140px
+        }
+        
+        @media(max-width:880px) {
+            .container {
+                grid-template-columns: 1fr
+            }
+            .left {
+                order: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- rain effect -->
+    <div class="rain" id="rain"></div>
+
+    <div class="container" role="application" aria-label="Sad mood music player">
+        <div class="left">
+            <div class="cover"><img id="cover-img" src="https://picsum.photos/seed/sad1/800/800?grayscale" alt="cover"></div>
+            <div class="info">
+                <h1 id="main-title">Echoes of Yesterday</h1>
+                <p id="main-sub">Melancholy Hearts • Sad<br>Emotional • Reflective</p>
+            </div>
+            <button id="main-play" class="play-btn">Play Sad Stories</button>
+        </div>
+
+        <div class="right">
+            <div class="header">
+                <div>
+                    <h2>Sad Playlist</h2>
+                    <div class="header-sub">Deep • Emotional • Reflective</div>
+                </div>
+            </div>
+
+            <div id="playlist" class="playlist" aria-label="sad playlist"></div>
+
+            <div class="player-bar" role="group" aria-label="player controls">
+                <div class="controls">
+                    <button id="prev" class="btn">⟸</button>
+                    <button id="play" class="btn play">Play</button>
+                    <button id="next" class="btn">⟹</button>
+                </div>
+                <div class="progress" id="progress" title="Seek">
+                    <div class="fill" id="fill"></div>
+                </div>
+                <div class="time" id="time">0:00 / 0:00</div>
+            </div>
+
+            <div class="footer">
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div style="width:48px;height:48px;border-radius:10px;overflow:hidden;filter:grayscale(0.3)"><img id="mini" src="https://picsum.photos/seed/sad1/200/200?grayscale" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+                    <div>
+                        <div id="mini-title" style="font-weight:700;color:#d4b8ff">Echoes of Yesterday</div>
+                        <div style="font-size:12px;color:rgba(178,166,219,0.7)" id="mini-artist">Melancholy Hearts</div>
+                    </div>
+                </div>
+                <div class="vol">
+                    <label style="font-size:12px;color:rgba(178,166,219,0.8)">Vol</label>
+                    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9">
+                </div>
+            </div>
+
+            <audio id="player" preload="auto"></audio>
+        </div>
+    </div>
+
+    <script>
+        const tracks = [{
+            title: 'Echoes of Yesterday',
+            artist: 'Melancholy Hearts',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            cover: 'https://picsum.photos/seed/sad1/800/800?grayscale'
+        }, {
+            title: 'Tears in Rain',
+            artist: 'Silent Voices',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+            cover: 'https://picsum.photos/seed/sad2/800/800?grayscale'
+        }, {
+            title: 'Lonely Nights',
+            artist: 'Empty Roads',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+            cover: 'https://picsum.photos/seed/sad3/800/800?grayscale'
+        }];
+
+        const player = document.getElementById('player');
+        const playlistEl = document.getElementById('playlist');
+        const coverImg = document.getElementById('cover-img');
+        const mini = document.getElementById('mini');
+        const mainTitle = document.getElementById('main-title');
+        const mainSub = document.getElementById('main-sub');
+        const miniTitle = document.getElementById('mini-title');
+        const miniArtist = document.getElementById('mini-artist');
+        const playBtn = document.getElementById('play');
+        const mainPlay = document.getElementById('main-play');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const fill = document.getElementById('fill');
+        const progress = document.getElementById('progress');
+        const timeEl = document.getElementById('time');
+        const vol = document.getElementById('vol');
+        const rainEl = document.getElementById('rain');
+
+        let idx = 0,
+            playing = false;
+
+        // create rain effect
+        function createRain() {
+            for (let i = 0; i < 40; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.top = Math.random() * -100 + 'px';
+                drop.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                rainEl.appendChild(drop);
+            }
+        }
+
+        function fmt(s) {
+            if (!s || isNaN(s)) return '0:00';
+            const m = Math.floor(s / 60),
+                sec = Math.floor(s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        }
+
+        function render() {
+            playlistEl.innerHTML = '';
+            tracks.forEach((t, i) => {
+                const el = document.createElement('div');
+                el.className = 'track';
+                el.innerHTML = `<div class="thumb"><img src="${t.cover}" alt=""></div><div class="meta"><div class="t">${t.title}</div><div class="a">${t.artist}</div></div>`;
+                el.addEventListener('click', () => {
+                    load(i);
+                    play();
+                });
+                playlistEl.appendChild(el);
+            });
+        }
+
+        function load(i) {
+            idx = i;
+            const t = tracks[idx];
+            player.src = t.url;
+            coverImg.src = t.cover;
+            mini.src = t.cover;
+            mainTitle.textContent = t.title;
+            mainSub.textContent = t.artist + ' • Sad\nEmotional • Reflective';
+            miniTitle.textContent = t.title;
+            miniArtist.textContent = t.artist;
+            Array.from(playlistEl.children).forEach((c, ci) => c.classList.toggle('active', ci === idx));
+            player.addEventListener('loadedmetadata', () => {
+                timeEl.textContent = fmt(player.currentTime) + ' / ' + fmt(player.duration);
+            }, {
+                once: true
+            });
+        }
+
+        function play() {
+            player.play().then(() => {
+                playing = true;
+                playBtn.textContent = 'Pause';
+                mainPlay.textContent = 'Pause';
+            }).catch(() => {});
+        }
+
+        function pause() {
+            player.pause();
+            playing = false;
+            playBtn.textContent = 'Play';
+            mainPlay.textContent = 'Play Sad Stories';
+        }
+
+        playBtn.addEventListener('click', () => playing ? pause() : play());
+        mainPlay.addEventListener('click', () => {
+            load(0);
+            play();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            idx = (idx - 1 + tracks.length) % tracks.length;
+            load(idx);
+            play();
+        });
+        nextBtn.addEventListener('click', () => {
+            idx = (idx + 1) % tracks.length;
+            load(idx);
+            play();
+        });
+
+        player.addEventListener('timeupdate', () => {
+            if (player.duration) fill.style.width = (player.currentTime / player.duration * 100) + '%';
+            timeEl.textContent = fmt(player.currentTime) + ' / ' + (isNaN(player.duration) ? '0:00' : fmt(player.duration));
+        });
+
+        progress.addEventListener('click', (e) => {
+            const rect = progress.getBoundingClientRect();
+            const pct = (e.clientX - rect.left) / rect.width;
+            if (player.duration) player.currentTime = pct * player.duration;
+        });
+
+        vol.addEventListener('input', () => player.volume = vol.value);
+
+        player.addEventListener('ended', () => {
+            idx = (idx + 1) % tracks.length;
+            load(idx);
+            play();
+        });
+
+        // init
+        createRain();
+        render();
+        load(0);
+        player.volume = vol.value;
+        player.autoplay = false;
+    </script>
+</body>
+
+</html>

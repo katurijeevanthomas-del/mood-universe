@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Motivate — Energetic Player</title>
+    <style>
+         :root {
+            --bg1: #071032;
+            --bg2: #0f172a;
+            --accent1: #00d4ff;
+            --accent2: #9bff6f;
+            --glass: rgba(255, 255, 255, 0.04)
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif
+        }
+        
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: linear-gradient(180deg, var(--bg1), var(--bg2));
+            color: #e6f7ff
+        }
+        
+        .card {
+            width: 980px;
+            max-width: 96%;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent);
+            display: grid;
+            grid-template-columns: 360px 1fr
+        }
+        
+        .left {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden
+        }
+        
+        .glow {
+            position: absolute;
+            inset: -30%;
+            background: radial-gradient(circle at 10% 10%, rgba(0, 212, 255, 0.12), transparent 8%), radial-gradient(circle at 90% 80%, rgba(155, 255, 111, 0.06), transparent 12%);
+            filter: blur(60px);
+            pointer-events: none
+        }
+        
+        .cover {
+            width: 300px;
+            height: 300px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 6px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.06)
+        }
+        
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+        
+        .title {
+            text-align: center
+        }
+        
+        .title h1 {
+            margin: 8px 0 0;
+            font-size: 22px
+        }
+        
+        .title p {
+            margin: 4px 0 0;
+            color: rgba(230, 247, 255, 0.9)
+        }
+        
+        .play-btn {
+            margin-top: 8px;
+            padding: 14px 26px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            color: #042335;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 18px 40px rgba(0, 212, 255, 0.14);
+            animation: pulse 2s infinite
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1)
+            }
+            50% {
+                transform: scale(1.05)
+            }
+            100% {
+                transform: scale(1)
+            }
+        }
+        
+        .right {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        
+        .header h2 {
+            margin: 0;
+            font-size: 18px
+        }
+        
+        .playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: auto;
+            padding-right: 6px;
+            margin-top: 8px
+        }
+        
+        .track {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), transparent);
+            cursor: pointer;
+            transition: transform .12s
+        }
+        
+        .track:hover {
+            transform: translateY(-6px)
+        }
+        
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            overflow: hidden
+        }
+        
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+        
+        .meta {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .meta .t {
+            font-weight: 800
+        }
+        
+        .meta .a {
+            font-size: 13px;
+            color: rgba(230, 247, 255, 0.85);
+            margin-top: 6px
+        }
+        
+        .player-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            margin-top: 10px
+        }
+        
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.04);
+            color: inherit;
+            cursor: pointer;
+            font-weight: 800
+        }
+        
+        .btn.play {
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            color: #042335
+        }
+        
+        .progress {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 999px;
+            overflow: hidden;
+            cursor: pointer
+        }
+        
+        .fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2))
+        }
+        
+        .time {
+            min-width: 80px;
+            text-align: right;
+            font-size: 13px;
+            color: rgba(230, 247, 255, 0.9)
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            color: rgba(230, 247, 255, 0.85)
+        }
+        
+        input[type=range] {
+            width: 140px
+        }
+        
+        @media(max-width:880px) {
+            .card {
+                grid-template-columns: 1fr
+            }
+            .left {
+                order: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" role="application" aria-label="Motivation music player">
+        <div class="left">
+            <div class="glow"></div>
+            <div class="cover"><img id="cover-img" src="https://picsum.photos/seed/mot1/800/800" alt="cover"></div>
+            <div class="title">
+                <h1 id="main-title">Rise & Grind</h1>
+                <p id="main-sub">Pulse Crew • Motivation</p>
+            </div>
+            <button id="main-play" class="play-btn">Play Motivation</button>
+        </div>
+
+        <div class="right">
+            <div class="header">
+                <h2>Motivational Playlist</h2>
+                <div style="font-size:13px;color:rgba(230,247,255,0.9)">Energetic • Keep pushing</div>
+            </div>
+
+            <div id="playlist" class="playlist" aria-label="motivation playlist"></div>
+
+            <div class="player-bar" role="group" aria-label="player controls">
+                <div class="controls">
+                    <button id="prev" class="btn">⟸</button>
+                    <button id="play" class="btn play">Play</button>
+                    <button id="next" class="btn">⟹</button>
+                </div>
+                <div class="progress" id="progress" title="Seek">
+                    <div class="fill" id="fill"></div>
+                </div>
+                <div class="time" id="time">0:00 / 0:00</div>
+            </div>
+
+            <div class="footer">
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div style="width:48px;height:48px;border-radius:10px;overflow:hidden"><img id="mini" src="https://picsum.photos/seed/mot1/200/200" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+                    <div>
+                        <div id="mini-title" style="font-weight:800">Rise & Grind</div>
+                        <div style="font-size:13px;color:rgba(230,247,255,0.9)" id="mini-artist">Pulse Crew</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                    <label style="font-size:13px;color:rgba(230,247,255,0.9)">Vol</label>
+                    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9">
+                </div>
+            </div>
+
+            <audio id="player" preload="auto"></audio>
+        </div>
+    </div>
+
+    <script>
+        const tracks = [{
+            title: 'Rise & Grind',
+            artist: 'Pulse Crew',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+            cover: 'https://picsum.photos/seed/mot1/800/800'
+        }, {
+            title: 'Fire Within',
+            artist: 'Drive Unit',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+            cover: 'https://picsum.photos/seed/mot2/800/800'
+        }, {
+            title: 'Unstoppable',
+            artist: 'Momentum',
+            url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+            cover: 'https://picsum.photos/seed/mot3/800/800'
+        }];
+
+        const player = document.getElementById('player');
+        const playlistEl = document.getElementById('playlist');
+        const coverImg = document.getElementById('cover-img');
+        const mini = document.getElementById('mini');
+        const mainTitle = document.getElementById('main-title');
+        const mainSub = document.getElementById('main-sub');
+        const miniTitle = document.getElementById('mini-title');
+        const miniArtist = document.getElementById('mini-artist');
+        const playBtn = document.getElementById('play');
+        const mainPlay = document.getElementById('main-play');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const fill = document.getElementById('fill');
+        const progress = document.getElementById('progress');
+        const timeEl = document.getElementById('time');
+        const vol = document.getElementById('vol');
+
+        let idx = 0,
+            playing = false,
+            shuffle = false;
+
+        function fmt(s) {
+            if (!s || isNaN(s)) return '0:00';
+            const m = Math.floor(s / 60),
+                sec = Math.floor(s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        }
+
+        function render() {
+            playlistEl.innerHTML = '';
+            tracks.forEach((t, i) => {
+                const el = document.createElement('div');
+                el.className = 'track';
+                el.innerHTML = `<div class="thumb"><img src="${t.cover}" alt=""></div><div class="meta"><div class="t">${t.title}</div><div class="a">${t.artist}</div></div>`;
+                el.addEventListener('click', () => {
+                    load(i);
+                    play();
+                });
+                playlistEl.appendChild(el);
+            });
+        }
+
+        function load(i) {
+            idx = i;
+            const t = tracks[idx];
+            player.src = t.url;
+            coverImg.src = t.cover;
+            mini.src = t.cover;
+            mainTitle.textContent = t.title;
+            mainSub.textContent = t.artist + ' • Motivation';
+            miniTitle.textContent = t.title;
+            miniArtist.textContent = t.artist;
+            Array.from(playlistEl.children).forEach((c, ci) => c.classList.toggle('active', ci === idx));
+            player.addEventListener('loadedmetadata', () => {
+                timeEl.textContent = fmt(player.currentTime) + ' / ' + fmt(player.duration);
+            }, {
+                once: true
+            });
+        }
+
+        function play() {
+            player.play().then(() => {
+                playing = true;
+                playBtn.textContent = 'Pause';
+                mainPlay.textContent = 'Pause Motivation';
+            }).catch(() => {});
+        }
+
+        function pause() {
+            player.pause();
+            playing = false;
+            playBtn.textContent = 'Play';
+            mainPlay.textContent = 'Play Motivation';
+        }
+
+        playBtn.addEventListener('click', () => playing ? pause() : play());
+        mainPlay.addEventListener('click', () => {
+            load(0);
+            play();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            idx = (idx - 1 + tracks.length) % tracks.length;
+            load(idx);
+            play();
+        });
+        nextBtn.addEventListener('click', () => {
+            idx = (idx + 1) % tracks.length;
+            load(idx);
+            play();
+        });
+
+        player.addEventListener('timeupdate', () => {
+            if (player.duration) fill.style.width = (player.currentTime / player.duration * 100) + '%';
+            timeEl.textContent = fmt(player.currentTime) + ' / ' + (isNaN(player.duration) ? '0:00' : fmt(player.duration));
+        });
+
+        progress.addEventListener('click', (e) => {
+            const rect = progress.getBoundingClientRect();
+            const pct = (e.clientX - rect.left) / rect.width;
+            if (player.duration) player.currentTime = pct * player.duration;
+        });
+
+        vol.addEventListener('input', () => player.volume = vol.value);
+
+        player.addEventListener('ended', () => {
+            if (shuffle) idx = Math.floor(Math.random() * tracks.length);
+            else idx = (idx + 1) % tracks.length;
+            load(idx);
+            play();
+        });
+
+        // init
+        render();
+        load(0);
+        player.volume = vol.value;
+        player.autoplay = false;
+    </script>
+</body>
+
+</html>
